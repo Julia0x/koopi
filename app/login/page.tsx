@@ -3,7 +3,7 @@ import { AccountPreview } from '@/components/account/account-preview'
 
 export const metadata: Metadata = {
   title: 'Log in | Koopi',
-  description: 'Preview signing in to Koopi.',
+  description: 'Sign in to manage your Koopi shop.',
   robots: { index: false, follow: false },
 }
 

@@ -35,8 +35,8 @@ export function SignupVideo() {
       <video
         ref={video}
         className="account-visual-video"
-        poster="/koopi-packing-poster.webp"
-        src={autoplay ? '/koopi-packing.mp4' : undefined}
+        poster="/koopi-pottery-poster.webp"
+        src={autoplay ? '/koopi-pottery.mp4' : undefined}
         autoPlay={autoplay}
         muted
         loop

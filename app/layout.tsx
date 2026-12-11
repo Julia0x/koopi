@@ -5,9 +5,10 @@ import './globals.css'
 import './koopi.css'
 
 const title = 'Koopi | Your own online store in Sri Lanka'
-const description = 'Turn your Instagram or Facebook business into a storefront with one shareable link. Explore Koopi plans and preview setting up your shop in Sri Lanka.'
+const description = 'Turn your Instagram or Facebook business into an online shop with one shareable link. Koopi is made for small businesses in Sri Lanka.'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mykoopi.com'),
   title,
   description,
   openGraph: { title, description, type: 'website', siteName: 'Koopi', locale: 'en_LK' },
