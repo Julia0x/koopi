@@ -1,32 +1,32 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Shield, Lock, Eye, FileCheck } from "lucide-react";
+import { Store, Link2, Banknote, ShoppingBag } from "lucide-react";
 
-const securityFeatures = [
+const questions = [
   {
-    icon: Shield,
-    title: "SOC 2 Type II",
-    description: "Independently audited security controls with continuous monitoring.",
+    icon: Store,
+    title: "Who is Koopi for?",
+    description: "Small businesses in Sri Lanka, from home-based makers to shops already taking orders on Instagram or Facebook.",
   },
   {
-    icon: Lock,
-    title: "End-to-end encryption",
-    description: "AES-256 encryption for data at rest and TLS 1.3 in transit.",
+    icon: Link2,
+    title: "Do I have to leave social media?",
+    description: "No. Keep posting and talking to customers there. Share your storefront link when they’re ready to browse or order.",
   },
   {
-    icon: Eye,
-    title: "Zero-trust architecture",
-    description: "Every request is authenticated and authorized. No exceptions.",
+    icon: Banknote,
+    title: "How does checkout work?",
+    description: "The sample shop shows prices in Sri Lankan rupees and lets customers choose cash on delivery.",
   },
   {
-    icon: FileCheck,
-    title: "GDPR & HIPAA",
-    description: "Full compliance with data protection and healthcare regulations.",
+    icon: ShoppingBag,
+    title: "Will the demo place a real order?",
+    description: "No. It walks you through a sample order without collecting your details or charging you.",
   },
 ];
 
-const certifications = ["SOC 2", "ISO 27001", "HIPAA", "GDPR", "CCPA"];
+const topics = ["Storefront", "Social selling", "LKR", "Cash on delivery"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -45,8 +45,8 @@ export function SecuritySection() {
   }, []);
 
   return (
-    <section id="security" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section id="faq" ref={sectionRef} className="home-faq-surface relative py-24 lg:py-32 overflow-hidden">
+      <div className="home-section-content max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left: Content */}
           <div
@@ -55,30 +55,27 @@ export function SecuritySection() {
             }`}
           >
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-              <span className="w-8 h-px bg-foreground/30" />
-              Security
+                FAQ
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Trust is
+              Good to know
               <br />
-              non-negotiable.
+              before you sell.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Enterprise-grade security isn&apos;t optional. It&apos;s built into every layer 
-              of our platform, from infrastructure to application.
+              How Koopi fits alongside your social pages and what to expect from the sample shop.
             </p>
 
-            {/* Certifications */}
             <div className="flex flex-wrap gap-3">
-              {certifications.map((cert, index) => (
+              {topics.map((topic, index) => (
                 <span
-                  key={cert}
+                  key={topic}
                   className={`px-4 py-2 border border-foreground/10 text-sm font-mono transition-all duration-500 ${
                     isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                   }`}
                   style={{ transitionDelay: `${index * 50 + 200}ms` }}
                 >
-                  {cert}
+                  {topic}
                 </span>
               ))}
             </div>
@@ -86,7 +83,7 @@ export function SecuritySection() {
 
           {/* Right: Features */}
           <div className="grid gap-6">
-            {securityFeatures.map((feature, index) => (
+            {questions.map((feature, index) => (
               <div
                 key={feature.title}
                 className={`p-6 border border-foreground/10 hover:border-foreground/20 transition-all duration-500 group ${

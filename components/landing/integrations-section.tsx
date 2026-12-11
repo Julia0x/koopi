@@ -3,18 +3,14 @@
 import { useEffect, useState, useRef } from "react";
 
 const integrations = [
-  { name: "GitHub", category: "Version Control" },
-  { name: "Slack", category: "Communication" },
-  { name: "Stripe", category: "Payments" },
-  { name: "PostgreSQL", category: "Database" },
-  { name: "Redis", category: "Cache" },
-  { name: "AWS", category: "Cloud" },
-  { name: "MongoDB", category: "Database" },
-  { name: "Vercel", category: "Hosting" },
-  { name: "Figma", category: "Design" },
-  { name: "Linear", category: "Project Management" },
-  { name: "Notion", category: "Documentation" },
-  { name: "OpenAI", category: "AI/ML" },
+  { name: "Instagram", category: "Link in bio" },
+  { name: "Facebook", category: "Page link" },
+  { name: "WhatsApp", category: "Share in a chat" },
+  { name: "Messenger", category: "Send a reply" },
+  { name: "Instagram Stories", category: "Link sticker" },
+  { name: "Facebook posts", category: "Pin your shop link" },
+  { name: "Direct messages", category: "Share the catalog" },
+  { name: "Email", category: "Link in your signature" },
 ];
 
 export function IntegrationsSection() {
@@ -34,8 +30,8 @@ export function IntegrationsSection() {
   }, []);
 
   return (
-    <section id="integrations" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section id="channels" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+      <div className="home-section-content max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div
           className={`text-center max-w-3xl mx-auto mb-16 lg:mb-24 transition-all duration-700 ${
@@ -43,17 +39,15 @@ export function IntegrationsSection() {
           }`}
         >
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            Integrations
-            <span className="w-8 h-px bg-foreground/30" />
+            Social selling
           </span>
           <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Works with everything
+            Keep posting.
             <br />
-            you already use.
+            Give people a place to shop.
           </h2>
           <p className="text-xl text-muted-foreground">
-            200+ pre-built integrations. Connect your entire stack in minutes.
+            Share the same Koopi shop link wherever people already find you, from your Instagram bio to a Facebook post or a WhatsApp chat.
           </p>
         </div>
 
@@ -61,9 +55,9 @@ export function IntegrationsSection() {
       
       {/* Full-width marquees outside container */}
       <div className="w-full mb-6">
-        <div className="flex gap-6 marquee">
+        <div className="flex w-max marquee">
           {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
+            <div key={setIndex} className="flex gap-6 shrink-0 pr-6" aria-hidden={setIndex > 0}>
               {integrations.map((integration) => (
                 <div
                   key={`${integration.name}-${setIndex}`}
@@ -81,10 +75,10 @@ export function IntegrationsSection() {
       </div>
       
       {/* Reverse marquee */}
-      <div className="w-full">
-        <div className="flex gap-6 marquee-reverse">
+      <div className="w-full" aria-hidden="true">
+        <div className="flex w-max marquee-reverse">
           {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
+            <div key={setIndex} className="flex gap-6 shrink-0 pr-6">
               {[...integrations].reverse().map((integration) => (
                 <div
                   key={`${integration.name}-reverse-${setIndex}`}
