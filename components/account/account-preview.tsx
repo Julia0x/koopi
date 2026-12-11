@@ -9,6 +9,7 @@ import { Field, FieldGroup, FieldLabel, FieldSeparator } from '@/components/ui/f
 import { Input } from '@/components/ui/input'
 import { KoopiLogo } from '@/components/landing/koopi-logo'
 import { ShopOnboarding } from './shop-onboarding'
+import { SignupVideo } from './signup-video'
 
 type AccountStep = 'email' | 'password' | 'create' | 'google' | 'login-preview' | 'onboarding'
 const sampleEmail = 'seller@example.com'
@@ -41,7 +42,6 @@ export function AccountPreview({ mode, plan }: { mode: 'login' | 'signup'; plan?
       <div className="account-main">
         <header className="account-header">
           <Link className="inline-flex" href="/" aria-label="Koopi home"><KoopiLogo /></Link>
-          <span className="account-preview-label" title="No information is sent or saved">UI preview</span>
         </header>
 
         <main className="account-content" aria-labelledby="account-heading">
@@ -55,9 +55,8 @@ export function AccountPreview({ mode, plan }: { mode: 'login' | 'signup'; plan?
               {step === 'email' && (
                 <>
                   <div className="account-intro">
-                    {plan && <p className="account-eyebrow font-mono">{plan} plan</p>}
                     <h1 id="account-heading" ref={heading} tabIndex={-1}>{isLogin ? 'Welcome back.' : 'Start your shop.'}</h1>
-                    <p>{isLogin ? 'Enter an email address to preview the next step.' : 'Create a sample account and see how shop setup works.'}</p>
+                    <p>{isLogin ? 'Enter an email address to preview the next step.' : 'Set up your storefront and give customers one link to shop.'}</p>
                   </div>
                   <form onSubmit={continueWithEmail} autoComplete="off">
                     <FieldGroup className="gap-3.5">
@@ -73,7 +72,7 @@ export function AccountPreview({ mode, plan }: { mode: 'login' | 'signup'; plan?
                     </FieldGroup>
                   </form>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    {isLogin ? <>Use <button className="account-text-link" type="button" onClick={() => setEmail(sampleEmail)}>{sampleEmail}</button> to preview a returning seller.</> : 'Use a sample email. Nothing you enter here is sent or saved.'}
+                    {isLogin ? <>Use <button className="account-text-link" type="button" onClick={() => setEmail(sampleEmail)}>{sampleEmail}</button> to preview a returning seller.</> : 'Your email won’t appear on your storefront.'}
                   </p>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {isLogin ? 'New to Koopi? ' : 'Already have an account? '}
@@ -126,9 +125,9 @@ export function AccountPreview({ mode, plan }: { mode: 'login' | 'signup'; plan?
         <footer className="account-footer">Made for small shops in Sri Lanka.</footer>
       </div>
       <aside className="account-visual" aria-label="About Koopi">
-        <Image src="/koopi-merchant.webp" alt="" fill sizes="(min-width: 1280px) 47vw, 42vw" priority />
+        {isLogin ? <Image src="/koopi-merchant.webp" alt="" fill sizes="(min-width: 1280px) 47vw, 42vw" priority /> : <SignupVideo />}
         <div className="account-visual-copy">
-          <span className="account-visual-label font-mono"><Link2 size={15} aria-hidden="true" /> The Koopi storefront</span>
+          {isLogin && <span className="account-visual-label font-mono"><Link2 size={15} aria-hidden="true" /> The Koopi storefront</span>}
           <p>Small shop.<br />Big plans.</p>
           <span>One link for everything you make and sell.</span>
         </div>
