@@ -17,12 +17,12 @@ const questions = [
   {
     icon: Banknote,
     title: "How does checkout work?",
-    description: "The sample shop shows prices in Sri Lankan rupees and lets customers choose cash on delivery.",
+    description: "Shops are designed to show prices in Sri Lankan rupees and offer cash on delivery.",
   },
   {
     icon: ShoppingBag,
-    title: "Will the demo place a real order?",
-    description: "No. It walks you through a sample order without collecting your details or charging you.",
+    title: "Does Try free create a live shop?",
+    description: "Not in this preview. You can walk through the setup screens without creating an account, publishing a shop, or being charged.",
   },
 ];
 

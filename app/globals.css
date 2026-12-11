@@ -27,6 +27,8 @@
   --hero-paper: var(--background);
   --brand-dot: #b67837;
   --hero-dot: #d8ac75;
+  --setup-brand: #244b31;
+  --setup-tint: color-mix(in srgb, var(--setup-brand) 9%, var(--background));
   --chart-1: oklch(0.12 0.01 60);
   --chart-2: oklch(0.35 0.02 60);
   --chart-3: oklch(0.55 0.02 60);

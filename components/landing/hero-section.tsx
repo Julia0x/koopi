@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowDownRight, Pause, Play } from 'lucide-react'
 
@@ -56,7 +57,7 @@ export function HeroSection() {
           Turn your Instagram or Facebook business into an online store. Share it anywhere and take orders in one place.
         </p>
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <a className="home-pill home-pill-solid" href="#demo">Try the demo</a>
+          <Link className="home-pill home-pill-solid" href="/signup">Try free</Link>
           <div className="flex items-center gap-2.5">
             <a className="home-pill home-pill-outline" href="#how-it-works">
               <ArrowDownRight size={18} aria-hidden="true" />

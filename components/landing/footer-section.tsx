@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedWave } from "./animated-wave";
 import { KoopiLogo } from "./koopi-logo";
@@ -8,15 +9,15 @@ const footerLinks = {
   Product: [
     { name: "Features", href: "#features" },
     { name: "How it works", href: "#how-it-works" },
-    { name: "Try the demo", href: "#demo" },
+    { name: "Pricing", href: "#pricing" },
   ],
   Sellers: [
-    { name: "For sellers", href: "#sellers" },
     { name: "Social selling", href: "#channels" },
-  ],
-  Explore: [
-    { name: "Island Studio", href: "#studio" },
     { name: "FAQ", href: "#faq" },
+  ],
+  Account: [
+    { name: "Log in", href: "/login" },
+    { name: "Try free", href: "/signup" },
   ],
   Koopi: [
     { name: "Back to top", href: "#top" },
@@ -68,15 +69,15 @@ export function FooterSection() {
             {Object.entries(footerLinks).map(([title, links]) => (
               <div key={title}>
                 <h3 className="text-sm font-medium mb-6">{title}</h3>
-                <ul className="space-y-4">
+                <ul className="flex flex-col gap-4">
                   {links.map((link) => (
                     <li key={link.name}>
-                      <a
+                      <Link
                         href={link.href}
                         className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
                       >
                         {link.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
