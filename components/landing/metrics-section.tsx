@@ -12,7 +12,10 @@ function AnimatedCounter({ end, suffix = "", prefix = "" }: { end: number; suffi
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated) {
           setHasAnimated(true);
-          let start = 0;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setCount(end);
+            return;
+          }
           const duration = 2000;
           const startTime = performance.now();
 
@@ -38,48 +41,23 @@ function AnimatedCounter({ end, suffix = "", prefix = "" }: { end: number; suffi
   }, [end, hasAnimated]);
 
   return (
-    <div ref={ref} className="text-6xl lg:text-8xl font-display tracking-tight">
-      {prefix}{count.toLocaleString()}{suffix}
+    <div ref={ref} className="text-5xl sm:text-6xl lg:text-8xl font-display tracking-tight">
+      <span className="sr-only">{prefix}{end.toLocaleString('en-LK')}{suffix}</span>
+      <span aria-hidden="true">{prefix}{count.toLocaleString('en-LK')}{suffix}</span>
     </div>
   );
 }
 
 const metrics = [
-  { 
-    value: 2847392, 
-    suffix: "", 
-    prefix: "",
-    label: "API requests today",
-  },
-  { 
-    value: 99, 
-    suffix: ".99%", 
-    prefix: "",
-    label: "Uptime this quarter",
-  },
-  { 
-    value: 23, 
-    suffix: "ms", 
-    prefix: "",
-    label: "Average response time",
-  },
-  { 
-    value: 184, 
-    suffix: "", 
-    prefix: "",
-    label: "Countries served",
-  },
+  { value: 3, prefix: '', label: 'Products in the sample catalog' },
+  { value: 1, prefix: '', label: 'Shareable storefront link' },
+  { value: 2450, prefix: 'LKR ', label: 'Price of the sample moss glaze mug' },
+  { value: 2750, prefix: 'LKR ', label: 'Sample order total, including delivery' },
 ];
 
 export function MetricsSection() {
-  const [time, setTime] = useState(new Date());
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const interval = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -100,26 +78,25 @@ export function MetricsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 lg:mb-24">
           <div>
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-              <span className="w-8 h-px bg-foreground/30" />
-              Live metrics
+                Storefront at a glance
             </span>
             <h2
               className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              Performance you
+What a Koopi shop
               <br />
-              can measure.
+              looks like.
             </h2>
           </div>
           <div className="flex items-center gap-4 font-mono text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              Live
+              <span className="size-2 rounded-full bg-foreground/60 animate-pulse" aria-hidden="true" />
+              Demo
             </span>
-            <span className="text-foreground/30">|</span>
-            <span>{time.toLocaleTimeString()}</span>
+            <span className="text-foreground/30" aria-hidden="true">|</span>
+            <a href="#demo" className="underline underline-offset-4">Island Studio</a>
           </div>
         </div>
         
@@ -134,8 +111,7 @@ export function MetricsSection() {
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               <AnimatedCounter 
-                end={typeof metric.value === 'number' ? metric.value : 0} 
-                suffix={metric.suffix} 
+                end={metric.value}
                 prefix={metric.prefix}
               />
               <div className="mt-4 text-lg text-muted-foreground">{metric.label}</div>

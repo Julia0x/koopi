@@ -5,26 +5,26 @@ import { useEffect, useRef, useState } from "react";
 const features = [
   {
     number: "01",
-    title: "Instant Deployment",
-    description: "Push to production in seconds. Our edge network ensures your applications load instantly, anywhere in the world.",
+    title: "Your own storefront",
+    description: "Give customers a place to browse your products, see prices in rupees, and order without asking for a catalog in your DMs.",
     visual: "deploy",
   },
   {
     number: "02",
-    title: "AI-Native Workflows",
-    description: "Build intelligent applications with built-in AI capabilities. From inference to training, everything scales automatically.",
+    title: "One link to share",
+    description: "Put your shop link in your Instagram bio, pin it on Facebook, or send it straight to a customer.",
     visual: "ai",
   },
   {
     number: "03",
-    title: "Real-time Collaboration",
-    description: "Work together seamlessly. Live preview, instant feedback, and version control that actually makes sense.",
+    title: "Orders in one place",
+    description: "Keep orders together instead of piecing them together from chats, comments, and screenshots.",
     visual: "collab",
   },
   {
     number: "04",
-    title: "Enterprise Security",
-    description: "Bank-grade encryption, SOC 2 compliance, and granular access controls. Your data stays yours.",
+    title: "Cash on delivery",
+    description: "Let customers place an order online and pay when it arrives. Try the sample checkout to see how it feels.",
     visual: "security",
   },
 ];
@@ -89,17 +89,15 @@ function AIVisual() {
       </circle>
       
       {/* Orbiting nodes */}
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const angle = (i * 60) * (Math.PI / 180);
-        const radius = 50;
+      {[[150, 80], [125, 123.3], [75, 123.3], [50, 80], [75, 36.7], [125, 36.7]].map(([x, y], i) => {
         return (
           <g key={i}>
             {/* Connection line */}
             <line
               x1="100"
               y1="80"
-              x2={100 + Math.cos(angle) * radius}
-              y2={80 + Math.sin(angle) * radius}
+              x2={x}
+              y2={y}
               stroke="currentColor"
               strokeWidth="1"
               opacity="0.3"
@@ -115,8 +113,8 @@ function AIVisual() {
             
             {/* Outer node */}
             <circle
-              cx={100 + Math.cos(angle) * radius}
-              cy={80 + Math.sin(angle) * radius}
+              cx={x}
+              cy={y}
               r="6"
               fill="none"
               stroke="currentColor"
@@ -322,7 +320,6 @@ export function FeaturesSection() {
         {/* Header */}
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
             Capabilities
           </span>
           <h2

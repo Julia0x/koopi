@@ -4,49 +4,52 @@ import { useEffect, useState } from "react";
 
 const testimonials = [
   {
-    quote: "Optimus transformed our deployment pipeline. What used to take hours now happens in seconds.",
-    author: "Sarah Chen",
-    role: "CTO",
-    company: "Meridian Labs",
-    metric: "10x faster deployments",
+    quote: "Show your handmade pieces in one catalog, so people can see what’s available without sending a message first.",
+    author: "Makers",
+    role: "Example",
+    company: "Handmade homeware",
+    metric: "A browsable catalog",
   },
   {
-    quote: "The developer experience is unmatched. Our team's productivity has never been higher.",
-    author: "Marcus Webb",
-    role: "Engineering Lead",
-    company: "Flux Systems",
-    metric: "40% more features shipped",
+    quote: "Put the latest collection in your Instagram bio so buyers can browse beyond the post that brought them in.",
+    author: "Boutiques",
+    role: "Example",
+    company: "Clothing and accessories",
+    metric: "A link in your bio",
   },
   {
-    quote: "Finally, infrastructure that scales with our ambition. Zero downtime since we switched.",
-    author: "Elena Rodriguez",
-    role: "VP Engineering",
-    company: "Beacon AI",
-    metric: "99.99% uptime",
+    quote: "List your prices in rupees and show customers the order total before they choose cash on delivery.",
+    author: "Home businesses",
+    role: "Example",
+    company: "Gifts and small-batch goods",
+    metric: "LKR checkout",
   },
   {
-    quote: "The integrations are seamless. We connected our entire stack in a single afternoon.",
-    author: "James Liu",
-    role: "Founder",
-    company: "Prism Analytics",
-    metric: "50+ integrations used",
+    quote: "Send the same shop link when someone asks what you sell, instead of sending a new set of photos every time.",
+    author: "Social sellers",
+    role: "Example",
+    company: "Instagram and Facebook",
+    metric: "One link to share",
   },
 ];
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [hasSelectedExample, setHasSelectedExample] = useState(false);
 
   useEffect(() => {
+    if (hasSelectedExample || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
       setIsAnimating(true);
-      setTimeout(() => {
+      fadeTimer = setTimeout(() => {
         setActiveIndex((prev) => (prev + 1) % testimonials.length);
         setIsAnimating(false);
       }, 300);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+    }, 7500);
+    return () => { clearInterval(interval); clearTimeout(fadeTimer); };
+  }, [hasSelectedExample]);
 
   const activeTestimonial = testimonials[activeIndex];
 
@@ -54,11 +57,10 @@ export function TestimonialsSection() {
     <section className="relative py-32 lg:py-40 border-t border-foreground/10 lg:pb-14">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Label */}
-        <div className="flex items-center gap-4 mb-16">
+        <div className="flex items-center justify-between gap-4 mb-16">
           <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            What people say
+            Ways to use Koopi
           </span>
-          <div className="flex-1 h-px bg-foreground/10" />
           <span className="font-mono text-xs text-muted-foreground">
             {String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
           </span>
@@ -67,15 +69,15 @@ export function TestimonialsSection() {
         {/* Main Quote */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-8">
-            <blockquote
+            <div
               className={`transition-all duration-300 ${
                 isAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
               }`}
             >
               <p className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-foreground">
-                "{activeTestimonial.quote}"
+                {activeTestimonial.quote}
               </p>
-            </blockquote>
+            </div>
 
             {/* Author */}
             <div
@@ -105,7 +107,7 @@ export function TestimonialsSection() {
               }`}
             >
               <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase block mb-4">
-                Key Result
+                Koopi feature
               </span>
               <p className="font-display text-3xl md:text-4xl text-foreground">
                 {activeTestimonial.metric}
@@ -114,22 +116,17 @@ export function TestimonialsSection() {
 
             {/* Navigation Dots */}
             <div className="flex gap-2 mt-8">
-              {testimonials.map((_, idx) => (
+              {testimonials.map((example, idx) => (
                 <button
-                  key={idx}
-                  onClick={() => {
-                    setIsAnimating(true);
-                    setTimeout(() => {
-                      setActiveIndex(idx);
-                      setIsAnimating(false);
-                    }, 300);
-                  }}
-                  className={`h-2 transition-all duration-300 ${
-                    idx === activeIndex
-                      ? "w-8 bg-foreground"
-                      : "w-2 bg-foreground/20 hover:bg-foreground/40"
-                  }`}
-                />
+                  key={example.author}
+                  type="button"
+                  aria-label={`Show example for ${example.author.toLowerCase()}`}
+                  aria-pressed={idx === activeIndex}
+                  onClick={() => { setHasSelectedExample(true); setIsAnimating(false); setActiveIndex(idx); }}
+                  className="group flex h-8 min-w-7 items-center justify-center"
+                >
+                  <span className={`h-2 transition-all duration-300 ${idx === activeIndex ? 'w-8 bg-foreground' : 'w-2 bg-foreground/35 group-hover:bg-foreground/60'}`} />
+                </button>
               ))}
             </div>
           </div>
@@ -138,17 +135,17 @@ export function TestimonialsSection() {
         {/* Company Logos Marquee Label */}
         <div className="mt-24 pt-12 border-t border-foreground/10">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase mb-8 text-center">
-            Trusted by forward-thinking teams
+For small businesses across Sri Lanka
           </p>
         </div>
       </div>
       
       {/* Full-width marquee outside container */}
       <div className="w-full">
-        <div className="flex gap-16 items-center marquee">
+        <div className="flex w-max items-center marquee">
           {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex gap-16 items-center shrink-0">
-              {["Meridian Labs", "Flux Systems", "Beacon AI", "Prism Analytics", "Nova Tech", "Quantum Corp", "Atlas Digital", "Vertex Labs"].map(
+            <div key={setIdx} className="flex gap-16 items-center shrink-0 pr-16" aria-hidden={setIdx > 0}>
+              {["Boutiques", "Ceramic studios", "Gift shops", "Jewellery makers", "Homeware brands", "Artists", "Candle makers", "Small-batch producers"].map(
                 (company) => (
                   <span
                     key={`${setIdx}-${company}`}

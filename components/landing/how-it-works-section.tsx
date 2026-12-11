@@ -5,43 +5,42 @@ import { useEffect, useRef, useState } from "react";
 const steps = [
   {
     number: "I",
-    title: "Connect your tools",
-    description: "Integrate with your existing stack in minutes. We support 200+ data sources out of the box.",
-    code: `import { optimus } from '@optimus/core'
+    title: "Set up your shop",
+    description: "Choose a shop name and add your products, photos, and prices in Sri Lankan rupees.",
+    code: `STORE       Island Studio
 
-optimus.connect({
-  source: 'your-database',
-  sync: true
-})`,
+CATALOG
+  Moss glaze mug       LKR 2,450
+  Woven napkin set     LKR 1,800
+  Clay candle          LKR 2,950`,
   },
   {
     number: "II",
-    title: "Build your workflow",
-    description: "Design powerful automations with our visual builder or write code directly.",
-    code: `optimus.workflow('process', {
-  trigger: 'event',
-  actions: [
-    'validate',
-    'transform', 
-    'deliver'
-  ]
-})`,
+    title: "Share your shop link",
+    description: "Put the link in your bio, a pinned Facebook post, or a reply to a customer.",
+    code: `STOREFRONT  Island Studio
+
+SHARE IN
+  Instagram bio
+  Facebook page
+  Direct message`,
   },
   {
     number: "III",
-    title: "Ship to production",
-    description: "Deploy globally with zero configuration. Your app goes live in under 30 seconds.",
-    code: `optimus.deploy({
-  target: 'production',
-  regions: 'auto'
-})
+    title: "Take your first order",
+    description: "Customers can place an order from your shop instead of sending their details in a chat.",
+    code: `SAMPLE ORDER     #001
 
-// Deployed to 12 regions`,
+ITEM         Moss glaze mug × 1
+TOTAL        LKR 2,750
+PAYMENT      Cash on delivery
+STATUS       New order`,
   },
 ];
 
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState(0);
+  const [hasSelectedStep, setHasSelectedStep] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -58,11 +57,12 @@ export function HowItWorksSection() {
   }, []);
 
   useEffect(() => {
+    if (!isVisible || hasSelectedStep || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [hasSelectedStep, isVisible]);
 
   return (
     <section
@@ -87,7 +87,6 @@ export function HowItWorksSection() {
         {/* Header */}
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6">
-            <span className="w-8 h-px bg-background/30" />
             Process
           </span>
           <h2
@@ -97,7 +96,7 @@ export function HowItWorksSection() {
           >
             Three steps.
             <br />
-            <span className="text-background/50">Infinite possibilities.</span>
+            <span className="text-background/60">From post to order.</span>
           </h2>
         </div>
 
@@ -109,9 +108,10 @@ export function HowItWorksSection() {
               <button
                 key={step.number}
                 type="button"
-                onClick={() => setActiveStep(index)}
+                aria-pressed={activeStep === index}
+                onClick={() => { setActiveStep(index); setHasSelectedStep(true); }}
                 className={`w-full text-left py-8 border-b border-background/10 transition-all duration-500 group ${
-                  activeStep === index ? "opacity-100" : "opacity-40 hover:opacity-70"
+                  activeStep === index ? "opacity-100" : "opacity-75 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-start gap-6">
@@ -151,12 +151,12 @@ export function HowItWorksSection() {
                   <div className="w-3 h-3 rounded-full bg-background/20" />
                   <div className="w-3 h-3 rounded-full bg-background/20" />
                 </div>
-                <span className="text-xs font-mono text-background/40">workflow.ts</span>
+                <span className="text-sm font-mono text-background/65">storefront preview</span>
               </div>
 
               {/* Code content */}
-              <div className="p-8 font-mono text-sm min-h-[280px]">
-                <pre className="text-background/70">
+              <div className="p-4 sm:p-8 font-mono text-sm min-h-[280px] overflow-x-auto">
+                <div className="text-background/70 whitespace-pre">
                   {steps[activeStep].code.split('\n').map((line, lineIndex) => (
                     <div 
                       key={`${activeStep}-${lineIndex}`} 
@@ -181,13 +181,13 @@ export function HowItWorksSection() {
                       </span>
                     </div>
                   ))}
-                </pre>
+                </div>
               </div>
 
               {/* Status */}
               <div className="px-6 py-4 border-t border-background/10 flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-xs font-mono text-background/40">Ready</span>
+                <span className="size-2 rounded-full bg-background/60 animate-pulse" aria-hidden="true" />
+                <span className="text-sm font-mono text-background/65">Sample store</span>
               </div>
             </div>
           </div>

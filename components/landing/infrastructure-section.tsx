@@ -3,12 +3,12 @@
 import { useEffect, useState, useRef } from "react";
 
 const locations = [
-  { city: "San Francisco", region: "US West", latency: "12ms" },
-  { city: "New York", region: "US East", latency: "18ms" },
-  { city: "London", region: "Europe", latency: "24ms" },
-  { city: "Tokyo", region: "Asia Pacific", latency: "32ms" },
-  { city: "Sydney", region: "Oceania", latency: "45ms" },
-  { city: "Sao Paulo", region: "South America", latency: "38ms" },
+  { city: "Colombo", region: "Western Province", code: "WP" },
+  { city: "Kandy", region: "Central Province", code: "CP" },
+  { city: "Galle", region: "Southern Province", code: "SP" },
+  { city: "Jaffna", region: "Northern Province", code: "NP" },
+  { city: "Batticaloa", region: "Eastern Province", code: "EP" },
+  { city: "Kurunegala", region: "North Western Province", code: "NWP" },
 ];
 
 export function InfrastructureSection() {
@@ -29,11 +29,12 @@ export function InfrastructureSection() {
   }, []);
 
   useEffect(() => {
+    if (!isVisible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = setInterval(() => {
       setActiveLocation((prev) => (prev + 1) % locations.length);
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isVisible]);
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
@@ -46,32 +47,30 @@ export function InfrastructureSection() {
             }`}
           >
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-              <span className="w-8 h-px bg-foreground/30" />
-              Infrastructure
+                Built for Sri Lanka
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Global by
+              Local by
               <br />
-              default.
+              design.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Deploy once, run everywhere. Our edge network spans 17 data centers 
-              across 6 continents, delivering sub-50ms latency to 99% of the world.
+              From makers in Galle to boutiques in Kandy, Koopi is designed around the way Sri Lankan small businesses already sell online.
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-8">
               <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">17</div>
-                <div className="text-sm text-muted-foreground">Data centers</div>
+                <div className="text-4xl lg:text-5xl font-display mb-2">LKR</div>
+                <div className="text-sm text-muted-foreground">Local pricing</div>
               </div>
               <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">99.99%</div>
-                <div className="text-sm text-muted-foreground">Uptime SLA</div>
+                <div className="text-4xl lg:text-5xl font-display mb-2">COD</div>
+                <div className="text-sm text-muted-foreground">Cash on delivery</div>
               </div>
               <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">&lt;50ms</div>
-                <div className="text-sm text-muted-foreground">Global latency</div>
+                <div className="text-4xl lg:text-5xl font-display mb-2">1 link</div>
+                <div className="text-sm text-muted-foreground">For your whole shop</div>
               </div>
             </div>
           </div>
@@ -85,10 +84,10 @@ export function InfrastructureSection() {
             <div className="border border-foreground/10">
               {/* Header */}
               <div className="px-6 py-4 border-b border-foreground/10 flex items-center justify-between">
-                <span className="text-sm font-mono text-muted-foreground">Edge Network</span>
-                <span className="flex items-center gap-2 text-xs font-mono text-green-600">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  All operational
+                <span className="text-sm font-mono text-muted-foreground">Across Sri Lanka</span>
+                <span className="flex items-center gap-2 text-sm font-mono text-muted-foreground">
+                  <span className="size-2 rounded-full bg-foreground/60 animate-pulse" aria-hidden="true" />
+                  LK
                 </span>
               </div>
 
@@ -112,7 +111,7 @@ export function InfrastructureSection() {
                         <div className="text-sm text-muted-foreground">{location.region}</div>
                       </div>
                     </div>
-                    <span className="font-mono text-sm text-muted-foreground">{location.latency}</span>
+                    <span className="font-mono text-sm text-muted-foreground">{location.code}</span>
                   </div>
                 ))}
               </div>
