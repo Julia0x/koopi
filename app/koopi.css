@@ -326,7 +326,7 @@
 @media (min-width: 650px) {
   .account-shell { flex-direction: row; }
   .account-visual { display: flex; flex: 0 0 45%; position: relative; isolation: isolate; overflow: hidden; align-items: flex-end; margin: .75rem .75rem .75rem 0; border-radius: 18px; background: var(--hero-ink); color: var(--hero-paper); }
-  .account-visual video { object-fit: cover; object-position: 52% center; z-index: -2; }
+  .account-visual video { object-fit: cover; object-position: 52% center; z-index: -2; top: 14%; height: 86%; -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
   .account-visual-video { position: absolute; inset: 0; width: 100%; height: 100%; }
   .account-video-toggle { position: absolute; inset: 1rem 1rem auto auto; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--hero-paper); border-radius: 50%; background: color-mix(in srgb, var(--hero-ink) 80%, transparent); color: var(--hero-paper); cursor: pointer; }
   .account-video-toggle:hover { background: var(--hero-ink); }
