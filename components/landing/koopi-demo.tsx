@@ -38,7 +38,7 @@ export function KoopiDemo() {
 
   return (
     <section id="demo" className="koopi-demo relative overflow-hidden py-24 lg:py-32" aria-labelledby="demo-heading">
-      <div className="mx-auto grid max-w-[1400px] items-start gap-12 px-6 lg:grid-cols-2 lg:gap-24 lg:px-12">
+      <div className="home-section-content mx-auto grid max-w-[1400px] items-start gap-12 px-6 lg:grid-cols-2 lg:gap-24 lg:px-12">
         <div>
           <p className="mb-6 font-mono text-sm text-muted-foreground">For shoppers</p>
           <h2 id="demo-heading" className="mb-8 font-display text-4xl tracking-tight lg:text-6xl">See what your<br /><span className="text-muted-foreground">shop could be.</span></h2>

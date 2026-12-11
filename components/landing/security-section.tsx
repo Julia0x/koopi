@@ -45,8 +45,8 @@ export function SecuritySection() {
   }, []);
 
   return (
-    <section id="faq" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section id="faq" ref={sectionRef} className="home-faq-surface relative py-24 lg:py-32 overflow-hidden">
+      <div className="home-section-content max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left: Content */}
           <div

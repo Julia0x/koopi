@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { KoopiLogo } from './koopi-logo'
 
 const navLinks = [
   { name: 'Why Koopi', href: '#features' },
@@ -38,11 +39,11 @@ export function Navigation() {
   return (
     <header className="home-header fixed inset-x-0 top-0 z-50" data-scrolled={isScrolled} data-menu-open={isMobileMenuOpen}>
       <nav aria-label="Main navigation" className="home-site-frame home-nav flex items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-7 lg:gap-10">
-          <a href="#top" aria-label="Koopi home" className="home-brand" onClick={closeMenu}>
-            <span aria-hidden="true">K</span><span className="home-brand-dot" aria-hidden="true" />
+        <div className="flex min-w-0 items-center gap-5 lg:gap-10">
+          <a href="#top" aria-label="Koopi home" className="inline-flex shrink-0" onClick={closeMenu}>
+            <KoopiLogo />
           </a>
-          <div className="hidden items-center gap-5 md:flex lg:gap-8">
+          <div className="hidden items-center gap-4 md:flex lg:gap-8">
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} className="home-nav-link inline-flex">{link.name}</a>
             ))}

@@ -54,8 +54,8 @@ export function TestimonialsSection() {
   const activeTestimonial = testimonials[activeIndex];
 
   return (
-    <section className="relative py-32 lg:py-40 border-t border-foreground/10 lg:pb-14">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section className="relative py-32 lg:py-40 lg:pb-14">
+      <div className="home-section-content max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Label */}
         <div className="flex items-center justify-between gap-4 mb-16">
           <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">

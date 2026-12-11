@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedWave } from "./animated-wave";
+import { KoopiLogo } from "./koopi-logo";
 
 const footerLinks = {
   Product: [
@@ -28,20 +29,20 @@ const socialLinks = [
 
 export function FooterSection() {
   return (
-    <footer className="relative border-t border-foreground/10">
+    <footer className="home-section-footer relative">
       {/* Animated wave background */}
       <div className="absolute inset-0 h-64 opacity-20 pointer-events-none overflow-hidden">
         <AnimatedWave />
       </div>
       
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="home-section-content relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Main Footer */}
         <div className="py-16 lg:py-24">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="col-span-2">
-              <a href="#top" aria-label="Koopi home" className="home-brand mb-6">
-                <span aria-hidden="true">K</span><span className="home-brand-dot" aria-hidden="true" />
+              <a href="#top" aria-label="Koopi home" className="inline-flex mb-6">
+                <KoopiLogo />
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
