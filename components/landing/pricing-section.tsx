@@ -1,105 +1,46 @@
-import { ArrowRight, Check } from "lucide-react";
+import Link from 'next/link'
+import { ArrowUpRight, Check } from 'lucide-react'
 
-const sellerTypes = [
-  {
-    name: "Home businesses",
-    description: "For makers setting up their first storefront.",
-    display: "Make",
-    features: ["Show your products together", "List prices in Sri Lankan rupees", "Send one link to interested customers"],
-    cta: "See how it works",
-    href: "#how-it-works",
-    featured: false,
-  },
-  {
-    name: "Social sellers",
-    description: "For businesses already selling through posts or DMs.",
-    display: "Share",
-    features: ["Add your shop link to your bio", "Share it in a post or a message", "Let shoppers order outside the chat"],
-    cta: "Explore social selling",
-    href: "#channels",
-    featured: true,
-  },
-  {
-    name: "Local shops",
-    description: "For small stores that want a catalog customers can browse online.",
-    display: "Sell",
-    features: ["Give customers a storefront", "Show delivery at checkout", "Offer cash on delivery"],
-    cta: "Try a sample checkout",
-    href: "#demo",
-    featured: false,
-  },
-];
+const plans = [
+  { key: 'free', name: 'Free', price: '0', description: 'For your first products and your first orders.', features: ['Up to 10 products', 'Shareable storefront link', 'Cash on delivery'], action: 'Try free' },
+  { key: 'starter', name: 'Starter', price: '1,490', description: 'For small shops ready for a larger catalog.', features: ['Up to 50 products', 'Product collections', 'Custom storefront colors'], action: 'Explore Starter' },
+  { key: 'growth', name: 'Growth', price: '3,490', description: 'For busy sellers managing regular orders.', features: ['Up to 250 products', 'Custom domain support', 'Discount codes'], action: 'Explore Growth' },
+  { key: 'pro', name: 'Pro', price: '6,990', description: 'For established stores with bigger catalogs.', features: ['Unlimited products', 'Staff access', 'Priority support'], action: 'Explore Pro' },
+] as const
 
 export function PricingSection() {
-
   return (
-    <section id="sellers" className="relative py-32 lg:py-40">
-      <div className="home-section-content max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div className="max-w-3xl mb-20">
-          <span className="font-mono text-sm tracking-widest text-muted-foreground uppercase block mb-6">
-            For sellers
-          </span>
-          <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground mb-6">
-            Built for small
-            <br />
-            <span className="text-stroke">businesses.</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-xl">
-            Whether you make products at home or already run a shop, give customers one place to browse and order online.
-          </p>
+    <section id="pricing" aria-labelledby="pricing-heading" className="home-pricing relative py-20 lg:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 lg:px-12">
+        <div className="flex flex-col gap-3">
+          <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">Pricing preview</p>
+          <h2 id="pricing-heading" className="home-section-title text-balance">Start free. Upgrade when you need to.</h2>
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground">Four proposed plans for Sri Lankan sellers. Prices are in LKR and this preview won&apos;t charge you.</p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-px bg-foreground/10">
-          {sellerTypes.map((plan) => (
-            <div
-              key={plan.name}
-              className={`relative p-8 lg:p-12 bg-background ${
-                plan.featured ? "md:-my-4 md:py-12 lg:py-16 border-2 border-foreground" : ""
-              }`}
-            >
-              {plan.featured && (
-                <span className="absolute -top-3 left-8 px-3 py-1 bg-foreground text-primary-foreground text-xs font-mono uppercase tracking-widest">
-                  Social commerce
-                </span>
-              )}
-
-              {/* Plan Header */}
-              <div className="mb-8">
-                <h3 className="font-display text-3xl text-foreground mt-2">{plan.name}</h3>
-                <p className="text-sm text-muted-foreground mt-2">{plan.description}</p>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {plans.map((plan) => (
+            <li key={plan.key} className="home-plan" data-featured={plan.key === 'growth'}>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-2xl font-semibold tracking-tight">{plan.name}</h3>
+                <p className="home-plan-detail min-h-12 text-sm leading-relaxed">{plan.description}</p>
               </div>
-
-              <div className="mb-8 pb-8 border-b border-foreground/10 font-display text-5xl lg:text-6xl text-foreground">
-                {plan.display}
-              </div>
-
-              {/* Features */}
-              <ul className="space-y-4 mb-10">
+              <p className="flex flex-wrap items-baseline gap-1.5">
+                <span className="text-sm font-medium">LKR</span>
+                <span className="text-4xl font-medium tracking-[-.065em]">{plan.price}</span>
+                <span className="home-plan-detail text-sm">/ month</span>
+              </p>
+              <ul className="home-plan-features flex flex-1 flex-col gap-3 text-sm">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
-                    <span className="text-sm text-muted-foreground">{feature}</span>
-                  </li>
+                  <li className="flex items-start gap-2.5" key={feature}><Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{feature}</li>
                 ))}
               </ul>
-
-              {/* CTA */}
-              <a
-                href={plan.href}
-                className={`w-full px-3 py-4 flex items-center justify-center gap-2 text-center text-sm font-medium transition-all group ${
-                  plan.featured
-                    ? "bg-foreground text-primary-foreground hover:bg-foreground/90"
-                    : "border border-foreground/20 text-foreground hover:border-foreground hover:bg-foreground/5"
-                }`}
-              >
-                {plan.cta}
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
+              <Link className="home-plan-action" href={plan.key === 'free' ? '/signup' : `/signup?plan=${plan.key}`}>
+                {plan.action} <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
-  );
+  )
 }

@@ -5,7 +5,7 @@ import './globals.css'
 import './koopi.css'
 
 const title = 'Koopi | Your own online store in Sri Lanka'
-const description = 'From DMs to your own store. Explore Koopi, a storefront designed for Sri Lankan small businesses selling on Instagram and Facebook.'
+const description = 'Turn your Instagram or Facebook business into a storefront with one shareable link. Explore Koopi plans and preview setting up your shop in Sri Lanka.'
 
 export const metadata: Metadata = {
   title,

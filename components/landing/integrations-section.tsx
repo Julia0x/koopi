@@ -1,99 +1,33 @@
-"use client";
+import Image from 'next/image'
 
-import { useEffect, useState, useRef } from "react";
-
-const integrations = [
-  { name: "Instagram", category: "Link in bio" },
-  { name: "Facebook", category: "Page link" },
-  { name: "WhatsApp", category: "Share in a chat" },
-  { name: "Messenger", category: "Send a reply" },
-  { name: "Instagram Stories", category: "Link sticker" },
-  { name: "Facebook posts", category: "Pin your shop link" },
-  { name: "Direct messages", category: "Share the catalog" },
-  { name: "Email", category: "Link in your signature" },
-];
+const channels = [
+  { name: 'Instagram', mark: 'instagram', description: 'Add your shop to your bio or Stories.' },
+  { name: 'Facebook', mark: 'facebook', description: 'Pin your storefront to your business page.' },
+  { name: 'WhatsApp', mark: 'whatsapp', description: 'Send your full catalog in a chat.' },
+  { name: 'Messenger', mark: 'messenger', description: 'Reply with a link customers can order from.' },
+] as const
 
 export function IntegrationsSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="channels" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
-      <div className="home-section-content max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div
-          className={`text-center max-w-3xl mx-auto mb-16 lg:mb-24 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            Social selling
-          </span>
-          <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Keep posting.
-            <br />
-            Give people a place to shop.
-          </h2>
-          <p className="text-xl text-muted-foreground">
-            Share the same Koopi shop link wherever people already find you, from your Instagram bio to a Facebook post or a WhatsApp chat.
-          </p>
+    <section id="channels" aria-labelledby="channels-heading" className="home-channels py-20 lg:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col gap-9 px-6 lg:px-12">
+        <div className="flex flex-col gap-3">
+          <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">Social selling</p>
+          <h2 id="channels-heading" className="home-section-title text-balance">Keep posting. Give people a place to shop.</h2>
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground">Share your Koopi link wherever your customers already find you.</p>
         </div>
-
-      </div>
-      
-      {/* Full-width marquees outside container */}
-      <div className="w-full mb-6">
-        <div className="flex w-max marquee">
-          {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0 pr-6" aria-hidden={setIndex > 0}>
-              {integrations.map((integration) => (
-                <div
-                  key={`${integration.name}-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
-                >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
-                    {integration.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
-                </div>
-              ))}
-            </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {channels.map((channel) => (
+            <li className="home-channel-card" key={channel.mark}>
+              <Image src={`/platforms/${channel.mark}.svg`} alt="" width={32} height={32} unoptimized />
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-lg font-semibold tracking-tight">{channel.name}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{channel.description}</p>
+              </div>
+            </li>
           ))}
-        </div>
-      </div>
-      
-      {/* Reverse marquee */}
-      <div className="w-full" aria-hidden="true">
-        <div className="flex w-max marquee-reverse">
-          {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0 pr-6">
-              {[...integrations].reverse().map((integration) => (
-                <div
-                  key={`${integration.name}-reverse-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
-                >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
-                    {integration.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        </ul>
       </div>
     </section>
-  );
+  )
 }
